@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --surface:                   #131312;
+  --surface-container-low:     #1c1c1a;
+  --surface-container-high:    #2a2a29;
+  --surface-container-highest: #333331;
+
+  --primary:            #ffb689;
+  --primary-container:  #fc8019;
+  --secondary:          #ffb3af;
+  --secondary-container:#b1021e;
+  --tertiary:           #4ae183;
+  --on-primary-fixed:   #311300;
+
+  --outline-variant: rgba(166, 139, 124, 0.2);
+  --on-surface:      #e8e0da;
+  --on-surface-dim:  #a68b7c;
+
+  /* Chart / segment palette */
+  --color-budget:    #4ae183;
+  --color-midrange:  #3b82f6;
+  --color-premium:   #ffb3af;
+  --color-swiggy:    #fc8019;
+  --color-zomato:    #b1021e;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Typography Scale ──────────────────────────────────────────────── */
+.display-lg {
+  font-family: 'Manrope', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.headline {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.headline-sm {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.label-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-dim);
+}
+
+/* ─── Utility: Borders & Surfaces ──────────────────────────────────── */
+.hairline {
+  border: 0.5px solid var(--outline-variant);
+}
+
+.hairline-right {
+  border-right: 0.5px solid var(--outline-variant);
+}
+
+.hairline-bottom {
+  border-bottom: 0.5px solid var(--outline-variant);
+}
+
+.glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(19, 19, 18, 0.8);
+}
+
+/* ─── Cards ─────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface-container-high);
+  border-radius: 12px;
+  border: 0.5px solid var(--outline-variant);
+  padding: 20px;
+}
+
+.card-elevated {
+  background: var(--surface-container-highest);
+  border-radius: 12px;
+  border: 0.5px solid var(--outline-variant);
+  padding: 20px;
+}
+
+/* ─── Segment Chips ──────────────────────────────────────────────────── */
+.segment-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.segment-chip-budget {
+  background: rgba(74, 225, 131, 0.15);
+  color: var(--color-budget);
+}
+
+.segment-chip-mid {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+.segment-chip-premium {
+  background: rgba(255, 179, 175, 0.15);
+  color: var(--color-premium);
+}
+
+.segment-chip-luxury {
+  background: rgba(177, 2, 30, 0.15);
+  color: var(--color-premium);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 24px;
+  background: var(--primary-container);
+  color: var(--on-primary-fixed);
+  border: none;
+  border-radius: 9999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+/* ─── Range Input (Budget Slider) ──────────────────────────────────── */
+.budget-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container-highest);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  cursor: pointer;
+  border: 2.5px solid var(--on-primary-fixed);
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.2);
+  transition: box-shadow 0.15s ease;
+}
+
+.budget-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(252, 128, 25, 0.25);
+}
+
+.budget-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  cursor: pointer;
+  border: 2.5px solid var(--on-primary-fixed);
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.2);
+}
+
+/* ─── Shimmer Skeleton ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-container-high)    25%,
+    var(--surface-container-highest) 50%,
+    var(--surface-container-high)    75%
+  );
+  background-size: 1200px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ─── Page Transitions ──────────────────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: fadeSlideUp 0.22s ease-out both;
+}
+
+/* ─── Range Input — global ──────────────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container-highest);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  cursor: pointer;
+  border: 2.5px solid var(--on-primary-fixed);
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.2);
+  transition: box-shadow 0.15s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(252, 128, 25, 0.25);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  cursor: pointer;
+  border: 2.5px solid var(--on-primary-fixed);
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.2);
+  transition: box-shadow 0.15s ease;
+}
+
+input[type='range']::-moz-range-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(252, 128, 25, 0.25);
+}
+
+input[type='range']::-moz-range-track {
+  height: 4px;
+  background: var(--surface-container-highest);
+  border-radius: 2px;
+}
+
+/* ─── Responsive Layout ─────────────────────────────────────────────── */
+
+/* Sidebar — icon-only below 768px */
+@media (max-width: 768px) {
+  .sidebar-aside {
+    width: 60px !important;
+  }
+  .sidebar-logo-text,
+  .sidebar-nav-label,
+  .sidebar-footer {
+    display: none !important;
+  }
+  .sidebar-logo-icon {
+    margin: 0 auto;
+  }
+  .main-content {
+    margin-left: 60px !important;
+  }
+}
+
+/* Dashboard chart grid — single column below 1024px */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dashboard stat cards — 2-col on tablets */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Recommender two-panel layout */
+.recommender-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.recommender-form-panel {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .recommender-layout {
+    flex-direction: column;
+  }
+  .recommender-form-panel {
+    width: 100%;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-container-highest);
+  border-radius: 3px;
+}
